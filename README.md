@@ -1,6 +1,6 @@
 # Firstbite
 
-[![check](https://github.com/danielnurm/firstbite/actions/workflows/check.yml/badge.svg)](https://github.com/danielnurm/firstbite/actions/workflows/check.yml)
+[![check](https://github.com/danielnurm/firstbite-hackathon/actions/workflows/check.yml/badge.svg)](https://github.com/danielnurm/firstbite-hackathon/actions/workflows/check.yml)
 
 Firstbite opens an online pharmacy or clinic in a real browser, types a health search into it and writes down
 who receives the search term. It does this three times per site: with the cookie banner left alone, after
