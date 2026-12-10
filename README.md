@@ -2,13 +2,13 @@
 
 [![check](https://github.com/danielnurm/firstbite-hackathon/actions/workflows/check.yml/badge.svg)](https://github.com/danielnurm/firstbite-hackathon/actions/workflows/check.yml)
 
-Firstbite opens an online pharmacy or clinic in a real browser, types a health search into it and writes down
-who receives the search term. It does this three times per site: with the cookie banner left alone, after
-pressing reject and after pressing accept. For each site you get the exact requests that carried the term and
-the names of the companies that got them.
+When you search for something on a pharmacy or clinic website, that search should stay between you and the site,
+at least until you've answered the cookie banner. Firstbite checks whether it does. It opens the site in a real
+browser, types a health search into it and writes down which companies receive the search term.
 
 We built it after one search. On a UK online pharmacy we typed “pregnancy test” while the cookie banner was still
-on screen and we hadn't clicked anything. A second later the term was in a request to Google Ads.
+on screen and we hadn't clicked anything. A second later the term was in a request to Google Ads. The term is a
+test search that our checker types; no real visitor was followed.
 
 ```mermaid
 sequenceDiagram
@@ -22,10 +22,16 @@ sequenceDiagram
 ```
 
 We then ran the same check on 34 pharmacies and clinics in Finland, Sweden, Norway, Denmark, Germany and the UK
-on 16 November 2026. On 7 of the 20 sites where the check could run, the term reached an ad or analytics
-company before the banner was answered. Details, method and limits are below.
+on 16 November 2026. On at least 7 of the 34, the term reached an ad or analytics company before the banner was
+answered. That is 7 of the 20 sites where the check could run; the other 14 couldn't be checked.
 
-Developers and privacy officers of health sites can check their own site in about two minutes.
+Each site is tested three times: with the banner left alone, after pressing reject and after pressing accept. For
+each you get the exact requests that carried the term and the names of the companies that got them. Details,
+method and limits are below.
+
+Firstbite is a small study and a reusable checker, not a product. Anyone can point it at a site and see what
+leaves the browser. Tools such as [Blacklight](https://themarkup.org/blacklight) from The Markup scan a page for
+known trackers; Firstbite instead types a search into the site and compares the three consent states.
 
 ![Firstbite: “You searched for pregnancy test. It was sent before you said yes.”](docs/screenshots/survey.png)
 
@@ -65,7 +71,7 @@ the UK. Each site gets its worst result:
 | Sent it after the visitor rejected cookies | 3 |
 | Sent it only after the visitor accepted cookies | 7 |
 | Not sent to any ad or analytics company | 3 |
-| Couldn't check (no real search could be run on 9, a bot wall on 4, no accept button found on 1) | 14 |
+| Couldn't check (no real search could be run on 9, blocked on 4, no accept button found on 1) | 14 |
 
 Rejecting is measured separately too: of the 16 sites where a reject button could be pressed,
 7 still sent the term afterwards. (The table shows fewer, because most of those already sent it before
@@ -155,7 +161,7 @@ fake pharmacy). CI also runs a gitleaks secret scan and the web lint and build.
 ## Limits
 
 - One day, one country to run from (Finland), and a hand-picked list of sites. Results can differ by country,
-  time and logged-in state.
+  time and logged-in state, and the sample doesn't represent online pharmacies in general.
 - The checker presents itself as regular Chrome (its user agent has no “Headless”), so sites behave as they do
   for visitors.
 - What a company does after receiving the term isn't visible, nor is server-to-server forwarding beyond the
