@@ -31,7 +31,7 @@ Developers and privacy officers of health sites can check their own site in abou
 
 ## Where it came from
 
-This started as ClientTrace at Junction 2026 (Espoo, 48 hours, three of us, the Context.dev challenge). The
+This started as ClientTrace at Junction 2026 (Espoo, 48 hours, four of us, the Context.dev challenge). The
 first version scraped a company's customer page with the Context.dev API, found the same page in the Wayback
 Machine and listed the logos that had disappeared. It worked, and it told us almost nothing. On kone.com 19 logos
 were gone and 0 customers had actually left; sites get redesigned and case studies get rotated out.
@@ -170,5 +170,6 @@ Built at **Junction 2026** (Espoo, 48 h) as ClientTrace, then reworked into Firs
 - **Daniel Nurminen:** the search check, survey and anonymisation, API, web app, and the Firstbite pivot.
 - **Elmo Mäkinen:** web archive history and live product detection in ClientTrace.
 - **Juho Vartiainen:** customer-name matching and AI analysis in ClientTrace.
+- **Erkin Basboga:** part of the Junction team, helping shape and test ClientTrace over the weekend.
 
 License: MIT, see [LICENSE](LICENSE).
