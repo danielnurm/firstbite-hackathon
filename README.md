@@ -2,12 +2,13 @@
 
 [![check](https://github.com/danielnurm/firstbite/actions/workflows/check.yml/badge.svg)](https://github.com/danielnurm/firstbite/actions/workflows/check.yml)
 
-You open your pharmacy's website and search for “pregnancy test”. The cookie banner is still on screen; you
-haven't said yes to anything. One second later, the search has reached Google Ads.
+Firstbite opens an online pharmacy or clinic in a real browser, types a health search into it and writes down
+who receives the search term. It does this three times per site: with the cookie banner left alone, after
+pressing reject and after pressing accept. For each site you get the exact requests that carried the term and
+the names of the companies that got them.
 
-That happened on a UK online pharmacy, and Firstbite is the tool that caught it. It runs a site's search in a
-real browser and shows which ad and analytics companies receive what you typed, before and after you answer the
-cookie banner, with the exact request as proof.
+We built it after one search. On a UK online pharmacy we typed “pregnancy test” while the cookie banner was still
+on screen and we hadn't clicked anything. A second later the term was in a request to Google Ads.
 
 ```mermaid
 sequenceDiagram
@@ -20,6 +21,29 @@ sequenceDiagram
   Note over You,Ads: The banner's choice comes too late: the term has already left.
 ```
 
+We then ran the same check on 34 pharmacies and clinics in Finland, Sweden, Norway, Denmark, Germany and the UK
+on 16 November 2026. On 7 of the 20 sites where the check could run, the term reached an ad or analytics
+company before the banner was answered. Details, method and limits are below.
+
+Developers and privacy officers of health sites can check their own site in about two minutes.
+
+![Firstbite: “You searched for pregnancy test. It was sent before you said yes.”](docs/screenshots/survey.png)
+
+## Where it came from
+
+This started as ClientTrace at Junction 2026 (Espoo, 48 hours, three of us, the Context.dev challenge). The
+first version scraped a company's customer page with the Context.dev API, found the same page in the Wayback
+Machine and listed the logos that had disappeared. It worked, and it told us almost nothing. On kone.com 19 logos
+were gone and 0 customers had actually left; sites get redesigned and case studies get rotated out.
+
+We then turned it into a sales tool: which of a competitor's customers are moving to another chat tool, judged
+from their own websites and the archive. That was better, but we couldn't name a person who would miss it.
+
+The one good part was the browser check underneath, which records every request a page makes, including the
+ones loaded through Google Tag Manager. After the event we pointed it at a search box instead of a chat widget.
+That is Firstbite. Firstbite no longer uses the Context.dev API. We removed the ClientTrace products in
+`4b2cddc`; the old version stays in the git history.
+
 ## Why it matters
 
 - **A health search is about as private as a website visit gets.** What you type into a pharmacy or clinic
@@ -29,11 +53,6 @@ sequenceDiagram
   visitor pressed reject.
 - **The usual checks miss it.** Cookie scanners list cookies, not what you typed. On 7 sites part of the
   data went through the site's own domain, where ad blockers and scanners don't look.
-
-**Who it's for:** developers and privacy officers of health sites, who can check their own site in about two
-minutes, and anyone who wants to see what a search gives away.
-
-![Firstbite: “You searched for pregnancy test. It was sent before you said yes.”](docs/screenshots/survey.png)
 
 ## The finding (one day, 2026-11-16, run from Finland)
 
@@ -151,7 +170,5 @@ Built at **Junction 2026** (Espoo, 48 h) as ClientTrace, then reworked into Firs
 - **Daniel Nurminen:** the search check, survey and anonymisation, API, web app, and the Firstbite pivot.
 - **Elmo Mäkinen:** web archive history and live product detection in ClientTrace.
 - **Juho Vartiainen:** customer-name matching and AI analysis in ClientTrace.
-
-The ClientTrace version stays in the git history before the Firstbite merge. Built with Claude Code.
 
 License: MIT, see [LICENSE](LICENSE).
